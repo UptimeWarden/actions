@@ -21,10 +21,10 @@ branding:
 
 inputs:
   api-token:
-    description: 'UptimeWarden API token with `incidents:update` permission.'
+    description: 'UptimeWarden API token with the `incidents:comment` permission.'
     required: true
   status:
-    description: 'Status recorded on the timeline entry added to each matched incident. Defaults to `monitoring` — does NOT change the incident itself, only the timeline entry kind. Pass `investigating` for in-progress signals.'
+    description: 'Deprecated and ignored. The timeline entry is a comment; the incident status is never changed. Kept so existing workflows do not break.'
     required: false
     default: 'monitoring'
   base-url:
@@ -48,7 +48,6 @@ runs:
       shell: bash
       env:
         UW_API_TOKEN: ${{ inputs.api-token }}
-        UW_STATUS: ${{ inputs.status }}
         UW_BASE_URL: ${{ inputs.base-url }}
         UW_PR_BODY: ${{ github.event.pull_request.body }}
         UW_PR_NUMBER: ${{ github.event.pull_request.number }}
@@ -106,9 +105,8 @@ runs:
             matched_csv="${matched_csv},${publicId}"
           fi
 
-          # Build update body. Status pass-through (defaults to
-          # "monitoring"); message references the PR for human
-          # readers + machine indexing.
+          # The comment references the PR for human readers and
+          # machine indexing.
           message="Merged PR ${UW_PR_URL} (${UW_PR_TITLE}) by @${UW_ACTOR}"
           # Escape double-quotes inside the message before stuffing
           # it into a JSON literal — sed handles the simple cases;
@@ -137,7 +135,7 @@ runs:
               echo "::warning::Incident ${publicId} not found (token scope or typo); skipping"
               ;;
             403)
-              echo "::warning::No editor access to incident ${publicId}; skipping"
+              echo "::warning::Not allowed to comment on incident ${publicId} (the token needs incidents:comment and edit access to the monitor): $(cat "${tmp}")"
               ;;
             *)
               echo "::warning::Failed to link ${publicId} (HTTP ${http}): $(cat "${tmp}")"
