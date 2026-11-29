@@ -48,8 +48,8 @@ and API responses (Crockford base32).
 
 | Name | Required | Default | Description |
 |---|---|---|---|
-| `api-token` | yes | — | UW API token with `incidents:update` permission |
-| `status` | no | `monitoring` | Status recorded on each timeline entry. Does NOT change the incident's own status |
+| `api-token` | yes | — | UW API token with the `incidents:comment` permission |
+| `status` | no | — | Deprecated and ignored. The incident's own status is never changed |
 | `base-url` | no | `https://app.uptimewarden.online` | API base URL |
 
 ## Outputs
@@ -62,11 +62,9 @@ and API responses (Crockford base32).
 ## What the action does NOT do
 
 - **Does not resolve incidents.** A merged PR is a signal, not a
-  verdict. UptimeWarden's incident lifecycle (`open` →
-  `acknowledged` → `investigating` → `monitoring` → `resolved`)
-  is owned by the on-call human; the action only adds a *timeline
-  entry* with `status: monitoring` so it shows up in the incident
-  feed without touching the incident's authoritative state.
+  verdict. Resolving is left to the on-call person; the action only
+  adds a comment to the incident's timeline, so it shows up in the
+  incident feed without touching the incident's status.
 - **Does not edit the postmortem document.** Postmortems are AI-
   generated + human-edited; this action stops short of mutating
   them. Future revision may extend `evidenceRefs` to record PR

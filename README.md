@@ -182,8 +182,8 @@ The PR body references incidents as `Fixes #incident-<publicId>` (also
 
 | Input | Required | Default | Description |
 |---|---|---|---|
-| `api-token` | yes | | API token with `incidents:update` |
-| `status` | no | `monitoring` | Status recorded on the timeline entry. The incident's own status is not changed |
+| `api-token` | yes | | API token with `incidents:comment` |
+| `status` | no | | Deprecated and ignored. The incident's own status is not changed |
 | `base-url` | no | `https://app.uptimewarden.online` | API base URL |
 
 Outputs: `matched-incidents`, `linked-count`.
