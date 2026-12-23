@@ -28,7 +28,7 @@ inputs:
     required: false
     default: ''
   status:
-    description: 'Final status. Pass ${{ job.status }} so cancel/failure are reflected. One of: success | failure | cancelled.'
+    description: 'Final status. Pass job.status so cancel/failure are reflected. One of: success | failure | cancelled.'
     required: false
     default: 'success'
   base-url:

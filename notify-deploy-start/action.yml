@@ -28,7 +28,7 @@ inputs:
     required: false
     default: ''
   commit-sha:
-    description: 'Commit SHA. Defaults to ${{ github.sha }} when omitted.'
+    description: 'Commit SHA. Defaults to github.sha when omitted.'
     required: false
     default: ''
   environment:
